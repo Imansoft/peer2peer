@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Peer2Peer Energy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+  <!-- Navbar/Header -->
+  <nav class="bg-white shadow">
+    <div class="container mx-auto px-4 py-4 flex flex-wrap items-center justify-between">
+      <a href="index.html" class="flex items-center space-x-2">
+        <span class="text-green-600 font-bold text-xl">Peer2Peer Energy</span>
+      </a>
+      <button class="md:hidden text-gray-600 focus:outline-none" aria-label="Open Menu" onclick="document.getElementById('nav-links').classList.toggle('hidden')">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </button>
+      <div id="nav-links" class="w-full md:w-auto md:flex md:items-center hidden md:block">
+        <ul class="flex flex-col md:flex-row md:space-x-8 mt-4 md:mt-0">
+          <li><a href="dashboard.html" class="block py-2 px-4 text-gray-700 hover:text-green-600 font-semibold">Dashboard</a></li>
+          <li><a href="marketplace.html" class="block py-2 px-4 text-gray-700 hover:text-green-600">Marketplace</a></li>
+          <li><a href="transactions.html" class="block py-2 px-4 text-gray-700 hover:text-green-600">Transactions</a></li>
+          <li><a href="profile.html" class="block py-2 px-4 text-gray-700 hover:text-green-600">Profile</a></li>
+          <li><a href="alerts.html" class="block py-2 px-4 text-gray-700 hover:text-green-600">Alerts</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container mx-auto px-4 py-8 flex-1">
+    <!-- Context Paragraph -->
+    <section class="mb-8">
+      <h1 class="text-2xl font-bold text-green-700 mb-2">Dashboard</h1>
+      <p class="text-gray-700 text-base md:text-lg">This dashboard gives you a real-time snapshot of community energy flow — who’s generating, who’s consuming, and overall efficiency.</p>
+    </section>
+
+    <!-- Cards Section -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+      <div class="bg-white rounded-lg shadow p-6 text-center">
+        <h2 class="text-sm font-semibold text-gray-500 mb-2">Total Production</h2>
+        <p class="text-2xl font-bold text-green-600">12,500 kWh</p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-6 text-center">
+        <h2 class="text-sm font-semibold text-gray-500 mb-2">Total Consumption</h2>
+        <p class="text-2xl font-bold text-blue-600">10,800 kWh</p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-6 text-center">
+        <h2 class="text-sm font-semibold text-gray-500 mb-2">Surplus</h2>
+        <p class="text-2xl font-bold text-yellow-500">1,700 kWh</p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-6 text-center">
+        <h2 class="text-sm font-semibold text-gray-500 mb-2">Active Users</h2>
+        <p class="text-2xl font-bold text-purple-600">87</p>
+      </div>
+    </section>
+
+    <!-- Line Chart Section -->
+    <section class="bg-white rounded-lg shadow p-6 mb-10">
+      <h2 class="text-lg font-semibold text-gray-700 mb-4">Energy Production vs Consumption (Last 7 Days)</h2>
+      <canvas id="energyChart" height="120"></canvas>
+    </section>
+
+    <!-- Table Section -->
+    <section class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-lg font-semibold text-gray-700 mb-4">Recent Meter Readings</h2>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead>
+            <tr class="bg-gray-100">
+              <th class="py-2 px-4 text-left font-semibold text-gray-600">Meter ID</th>
+              <th class="py-2 px-4 text-left font-semibold text-gray-600">Production (kWh)</th>
+              <th class="py-2 px-4 text-left font-semibold text-gray-600">Consumption (kWh)</th>
+              <th class="py-2 px-4 text-left font-semibold text-gray-600">Timestamp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="py-2 px-4">MTR-001</td>
+              <td class="py-2 px-4">180</td>
+              <td class="py-2 px-4">150</td>
+              <td class="py-2 px-4">2025-10-01 09:15</td>
+            </tr>
+            <tr class="bg-gray-50">
+              <td class="py-2 px-4">MTR-002</td>
+              <td class="py-2 px-4">210</td>
+              <td class="py-2 px-4">190</td>
+              <td class="py-2 px-4">2025-10-01 08:50</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-4">MTR-003</td>
+              <td class="py-2 px-4">175</td>
+              <td class="py-2 px-4">160</td>
+              <td class="py-2 px-4">2025-10-01 08:30</td>
+            </tr>
+            <tr class="bg-gray-50">
+              <td class="py-2 px-4">MTR-004</td>
+              <td class="py-2 px-4">200</td>
+              <td class="py-2 px-4">180</td>
+              <td class="py-2 px-4">2025-10-01 08:10</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-4">MTR-005</td>
+              <td class="py-2 px-4">160</td>
+              <td class="py-2 px-4">140</td>
+              <td class="py-2 px-4">2025-10-01 07:55</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 py-4 mt-auto">
+    <div class="container mx-auto px-4 text-center text-sm text-gray-500">
+      &copy; 2025 Peer2Peer Energy. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Hamburger menu toggle for mobile
+    document.addEventListener('DOMContentLoaded', function() {
+      const navButton = document.querySelector('nav button[aria-label="Open Menu"]');
+      const navLinks = document.getElementById('nav-links');
+      navButton.addEventListener('click', function() {
+        navLinks.classList.toggle('hidden');
+      });
+    });
+    // Chart.js code
+    const chartCtx = document.getElementById('energyChart').getContext('2d');
+    new Chart(chartCtx, {
+      type: 'line',
+      data: {
+        labels: ['Sep 25', 'Sep 26', 'Sep 27', 'Sep 28', 'Sep 29', 'Sep 30', 'Oct 1'],
+        datasets: [
+          {
+            label: 'Production',
+            data: [1800, 2000, 1950, 2100, 2200, 2150, 2300],
+            borderColor: '#16a34a',
+            backgroundColor: 'rgba(22,163,74,0.1)',
+            fill: true,
+            tension: 0.4
+          },
+          {
+            label: 'Consumption',
+            data: [1600, 1700, 1750, 1800, 1850, 1900, 1900],
+            borderColor: '#2563eb',
+            backgroundColor: 'rgba(37,99,235,0.1)',
+            fill: true,
+            tension: 0.4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            display: true,
+            position: 'top',
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: 'kWh'
+            }
+          },
+          x: {
+            title: {
+              display: true,
+              text: 'Date'
+            }
+          }
+        }
+      }
+    });
+  </script>
+
+  <footer class="bg-gray-100 py-4 mt-auto">
+    <div class="container mx-auto px-4 text-center text-sm text-gray-500">
+      &copy; 2025 Peer2Peer Energy. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    const ctx = document.getElementById('energyChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Sep 25', 'Sep 26', 'Sep 27', 'Sep 28', 'Sep 29', 'Sep 30', 'Oct 1'],
+        datasets: [
+          {
+            label: 'Production',
+            data: [1800, 2000, 1950, 2100, 2200, 2150, 2300],
+            borderColor: '#16a34a',
+            backgroundColor: 'rgba(22,163,74,0.1)',
+            fill: true,
+            tension: 0.4
+          },
+          {
+            label: 'Consumption',
+            data: [1600, 1700, 1750, 1800, 1850, 1900, 1900],
+            borderColor: '#2563eb',
+            backgroundColor: 'rgba(37,99,235,0.1)',
+            fill: true,
+            tension: 0.4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            display: true,
+            position: 'top',
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: 'kWh'
+            }
+          },
+          x: {
+            title: {
+              display: true,
+              text: 'Date'
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
